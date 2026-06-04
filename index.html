@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>La Estampa Textil — Selector de versiones · Digitals</title>
+<meta name="description" content="Selector de versiones de la landing La Estampa Textil. V1 editorial dark + V2 según feedback Priscila (paleta corporativa 3 olas)."/>
+<meta name="robots" content="noindex,nofollow"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:        #FAF6EE;
+  --bg-2:      #F2EBDD;
+  --ink:       #2A2826;
+  --ink-soft:  #5A574E;
+  --ink-mute:  #8E8B82;
+  --line:      rgba(42,40,38,0.10);
+
+  --red:       #E13D3E;
+  --coral:     #FF8866;
+  --turquoise: #33C7C0;
+  --turquoise-d: #1FA39D;
+
+  --f-display: 'Bricolage Grotesque', sans-serif;
+  --f-body:    'Geist', system-ui, sans-serif;
+  --f-serif:   'Instrument Serif', Georgia, serif;
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); line-height: 1.5;
+  -webkit-font-smoothing: antialiased; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+
+/* === Top bar (tabs + brand) === */
+.master-bar {
+  position: relative; z-index: 50;
+  background: rgba(250,246,238,0.96); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px clamp(16px, 3vw, 32px);
+  display: flex; align-items: center; gap: 18px; justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.master-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.master-brand img { width: 36px; height: 36px; object-fit: contain; }
+.master-brand-text {
+  display: flex; flex-direction: column; gap: 2px; line-height: 1;
+}
+.master-brand-text strong {
+  font-family: var(--f-display); font-weight: 700; font-size: 14px;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.master-brand-text small {
+  font-family: var(--f-body); font-weight: 500; font-size: 9.5px; letter-spacing: 0.18em;
+  color: var(--ink-mute); text-transform: uppercase;
+}
+
+/* === Tabs === */
+.master-tabs {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 100px;
+  flex-wrap: wrap; justify-content: center;
+}
+.tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  font-family: var(--f-body); font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  border-radius: 100px; transition: all 0.3s var(--ease);
+  white-space: nowrap; position: relative;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { background: var(--ink); color: var(--bg); box-shadow: 0 4px 12px rgba(42,40,38,0.18); }
+.tab .num {
+  font-family: var(--f-body); font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em;
+  opacity: 0.6; text-transform: uppercase;
+}
+.tab.active .num { opacity: 0.85; }
+.tab .badge {
+  padding: 2px 8px; background: var(--coral); color: #fff;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+  border-radius: 100px; text-transform: uppercase;
+}
+.tab.active .badge { background: var(--turquoise); }
+
+/* === Action group === */
+.master-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.action-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px;
+  font-family: var(--f-body); font-size: 11.5px; font-weight: 600;
+  border: 1px solid var(--line); border-radius: 100px;
+  background: transparent; color: var(--ink-soft);
+  transition: all 0.25s var(--ease);
+}
+.action-btn:hover { border-color: var(--turquoise); color: var(--turquoise-d); background: rgba(51,199,192,0.06); }
+.action-btn svg { width: 14px; height: 14px; }
+.fullscreen-pill {
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+}
+.fullscreen-pill:hover { background: var(--turquoise); border-color: var(--turquoise); color: #fff; }
+
+/* === Subtab meta === */
+.master-sub {
+  position: relative; z-index: 49;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: 10px clamp(16px, 3vw, 32px);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--f-body); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-mute);
+  flex-wrap: wrap; gap: 12px;
+}
+.master-sub strong { color: var(--ink); font-weight: 600; }
+.master-sub .meta-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 100px; background: var(--bg-2); border: 1px solid var(--line);
+  text-transform: uppercase; letter-spacing: 0.16em; font-size: 9.5px; font-weight: 600; color: var(--ink-soft);
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--turquoise); display: inline-block; }
+.dot.red { background: var(--red); }
+.dot.coral { background: var(--coral); }
+
+/* === Frame container === */
+.master-frame {
+  flex: 1; position: relative;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.master-iframe {
+  width: 100%; height: 100%; border: 0;
+  background: var(--bg);
+  display: block;
+}
+.master-frame.loading::before {
+  content: 'Cargando versión…'; position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--f-body); font-size: 12px; letter-spacing: 0.2em; color: var(--ink-mute);
+  text-transform: uppercase; z-index: 2;
+}
+
+/* === Fullscreen overlay === */
+body.fullscreen .master-bar,
+body.fullscreen .master-sub { display: none; }
+body.fullscreen .master-frame { height: 100vh; }
+.fullscreen-back {
+  position: fixed; top: 18px; left: 18px; z-index: 100;
+  display: none; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: rgba(42,40,38,0.92); color: var(--bg);
+  font-family: var(--f-body); font-size: 12px; font-weight: 600;
+  border-radius: 100px; cursor: pointer;
+  border: 1px solid rgba(244,236,220,0.18);
+  backdrop-filter: blur(10px);
+  transition: all 0.25s;
+}
+.fullscreen-back svg { width: 14px; height: 14px; }
+body.fullscreen .fullscreen-back { display: inline-flex; }
+.fullscreen-back:hover { background: var(--turquoise); transform: translateX(-2px); }
+
+/* === Mobile === */
+@media (max-width: 880px) {
+  .master-bar { padding: 10px 14px; gap: 10px; }
+  .master-brand-text small { display: none; }
+  .master-tabs { gap: 2px; padding: 3px; }
+  .tab { padding: 7px 12px; font-size: 11.5px; }
+  .tab .num { display: none; }
+  .master-actions .action-btn:not(.fullscreen-pill) { display: none; }
+}
+@media (max-width: 540px) {
+  .master-bar { gap: 8px; }
+  .tab .badge { display: none; }
+}
+
+/* === Mode comparison split (opcional) === */
+.split-toggle-row {
+  display: none;
+}
+
+/* Decoration · 3 olas en la barra */
+.wave-deco {
+  position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+  display: flex; gap: 3px; opacity: 0.5; pointer-events: none;
+}
+.wave-deco span {
+  width: 4px; height: 22px; border-radius: 100px; background: var(--red);
+}
+.wave-deco span:nth-child(2) { background: var(--coral); }
+.wave-deco span:nth-child(3) { background: var(--turquoise); }
+@media (max-width: 760px) { .wave-deco { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="master-bar">
+  <a href="#" class="master-brand">
+    <img src="laestampa-logo-real.jpg" alt="La Estampa Textil"/>
+    <span class="master-brand-text">
+      <strong>La Estampa Textil</strong>
+      <small>Selector · 2026</small>
+    </span>
+  </a>
+
+  <nav class="master-tabs" role="tablist" aria-label="Selector de versiones">
+    <button class="tab active" data-version="v1" data-src="https://estampa-merch.52-203-182-241.nip.io" role="tab" aria-selected="true">
+      <span class="num">V1</span>
+      <span>Editorial · actual</span>
+    </button>
+    <button class="tab" data-version="v2" data-src="https://laestampa-v3.52-203-182-241.nip.io" role="tab" aria-selected="false">
+      <span class="num">V2</span>
+      <span>Feedback Priscila</span>
+      <span class="badge">Nueva</span>
+    </button>
+  </nav>
+
+  <div class="master-actions">
+    <button class="action-btn" id="openExternal" title="Abrir en nueva pestaña">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <span>Abrir</span>
+    </button>
+    <button class="action-btn fullscreen-pill" id="goFullscreen" title="Ver pantalla completa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4"/></svg>
+      <span>Full screen</span>
+    </button>
+  </div>
+</header>
+
+<div class="master-sub">
+  <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+    <span class="meta-tag" id="metaTag"><span class="dot"></span> <span id="metaText">V1 · paleta tinta + crudo · editorial dark</span></span>
+    <span style="color:var(--ink-soft);"><strong>URL:</strong> <span id="metaUrl">estampa-merch.52-203-182-241.nip.io</span></span>
+  </div>
+  <div style="color:var(--ink-mute); font-size:10.5px;">
+    Showcase interno · alterna versiones libremente
+  </div>
+</div>
+
+<main class="master-frame" id="masterFrame">
+  <iframe class="master-iframe"
+          id="masterIframe"
+          src="https://estampa-merch.52-203-182-241.nip.io"
+          title="Versión actual de La Estampa"
+          loading="eager"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+</main>
+
+<button class="fullscreen-back" id="exitFullscreen" aria-label="Salir de pantalla completa">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  Volver al selector
+</button>
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('.tab');
+  const iframe = document.getElementById('masterIframe');
+  const metaTag = document.getElementById('metaTag');
+  const metaText = document.getElementById('metaText');
+  const metaUrl = document.getElementById('metaUrl');
+  const openExt = document.getElementById('openExternal');
+  const goFs = document.getElementById('goFullscreen');
+  const exitFs = document.getElementById('exitFullscreen');
+  const frame = document.getElementById('masterFrame');
+
+  const versionMeta = {
+    v1: {
+      title: 'V1 · paleta tinta + crudo · editorial dark',
+      dotClass: 'red',
+      url: 'estampa-merch.52-203-182-241.nip.io'
+    },
+    v2: {
+      title: 'V2 · feedback Priscila · paleta corporativa 3 olas',
+      dotClass: '',
+      url: 'laestampa-v3.52-203-182-241.nip.io'
+    }
+  };
+
+  function setVersion(v) {
+    const tab = document.querySelector('.tab[data-version="' + v + '"]');
+    if (!tab) return;
+    const src = tab.dataset.src;
+    if (iframe.src === src) return;
+
+    tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+
+    frame.classList.add('loading');
+    iframe.src = src;
+    iframe.addEventListener('load', () => frame.classList.remove('loading'), { once: true });
+
+    const meta = versionMeta[v];
+    metaText.textContent = meta.title;
+    metaUrl.textContent = meta.url;
+    metaTag.querySelector('.dot').className = 'dot ' + meta.dotClass;
+
+    try { history.replaceState(null, '', '#' + v); } catch (e) {}
+  }
+
+  tabs.forEach(t => { t.addEventListener('click', () => setVersion(t.dataset.version)); });
+
+  openExt.addEventListener('click', () => {
+    const active = document.querySelector('.tab.active');
+    if (active) window.open(active.dataset.src, '_blank', 'noopener,noreferrer');
+  });
+
+  goFs.addEventListener('click', () => {
+    document.body.classList.add('fullscreen');
+    window.scrollTo(0, 0);
+  });
+
+  exitFs.addEventListener('click', () => {
+    document.body.classList.remove('fullscreen');
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '1') setVersion('v1');
+    if (e.key === '2') setVersion('v2');
+    if (e.key === 'f' || e.key === 'F') goFs.click();
+    if (e.key === 'Escape' && document.body.classList.contains('fullscreen')) exitFs.click();
+  });
+
+  // Initial hash routing
+  const hash = location.hash.replace('#','');
+  if (hash === 'v1' || hash === 'v2') setVersion(hash);
+})();
+</script>
+</body>
+</html>
