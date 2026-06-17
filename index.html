@@ -218,6 +218,10 @@ body.fullscreen .fullscreen-back { display: inline-flex; }
     <button class="tab" data-version="v2" data-src="https://laestampa-v3.52-203-182-241.nip.io" role="tab" aria-selected="false">
       <span class="num">V2</span>
       <span>Feedback Priscila</span>
+    </button>
+    <button class="tab" data-version="v3" data-src="https://laestampa-v3final.52-203-182-241.nip.io" role="tab" aria-selected="false">
+      <span class="num">V3</span>
+      <span>Feedback aplicado</span>
       <span class="badge">Nueva</span>
     </button>
   </nav>
@@ -280,6 +284,11 @@ body.fullscreen .fullscreen-back { display: inline-flex; }
       title: 'V2 · feedback Priscila · paleta corporativa 3 olas',
       dotClass: '',
       url: 'laestampa-v3.52-203-182-241.nip.io'
+    },
+    v3: {
+      title: 'V3 · feedback aplicado · base blanca + 4 pilares + sin probador',
+      dotClass: 'coral',
+      url: 'laestampa-v3final.52-203-182-241.nip.io'
     }
   };
 
@@ -325,13 +334,15 @@ body.fullscreen .fullscreen-back { display: inline-flex; }
   document.addEventListener('keydown', (e) => {
     if (e.key === '1') setVersion('v1');
     if (e.key === '2') setVersion('v2');
+    if (e.key === '3') setVersion('v3');
     if (e.key === 'f' || e.key === 'F') goFs.click();
     if (e.key === 'Escape' && document.body.classList.contains('fullscreen')) exitFs.click();
   });
 
   // Initial hash routing
   const hash = location.hash.replace('#','');
-  if (hash === 'v1' || hash === 'v2') setVersion(hash);
+  if (hash === 'v1' || hash === 'v2' || hash === 'v3') setVersion(hash);
+  else setVersion('v3');
 })();
 </script>
 </body>
